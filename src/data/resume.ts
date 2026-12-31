@@ -1,3 +1,15 @@
+export interface Profile {
+  name: string;
+  handle: string;
+  title: string;
+  location: string;
+  bio: string[];
+  socials: {
+    label: string;
+    url: string;
+  }[];
+}
+
 export interface Education {
   institution: string;
   degree: string;
@@ -21,66 +33,81 @@ export interface Project {
   bullets: string[];
 }
 
+export interface Skills {
+  languages: string[];
+  scientificcomputing: string[];
+  machinelearning: string[];
+}
+
 export const resumeData: {
+  profile: Profile;
   education: Education[];
-  skills: any;
+  skills: Skills;
   experience: Experience[];
   projects: Project[];
 } = {
+  profile: {
+    name: "Noah Kang",
+    handle: "noahjkang",
+    title: "Math & CS @ UIUC",
+    location: "Champaign, Illinois",
+    bio: [
+      "I am a sophomore at the University of Illinois Urbana-Champaign studying math + computer science. I'm interested in geometry and analysis and operating systems.",
+    ],
+    socials: [
+      { label: "GitHub", url: "https://github.com/noahjkang" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/noah-j-kang/" },
+    ],
+  },
   education: [
     {
       institution: "University of Illinois Urbana-Champaign",
       degree: "Bachelor of Science, Mathematics and Computer Science",
       period: "Aug 2025 - May 2029",
       currentCoursework: [
-        "Abstract Algera",
-        "Complex Analysis",
-        "System Programming",
-        "Distributed Systems",
+        "Operating Systems",
+        "Algorithms",
       ],
       completedCoursework: [
-        "Real Analysis",
-        "Abstract Linear Algebra",
-        "Ordinary Differential Equations",
+        "Distributed Systems",
+        "System Programming",
         "Computer Architecture",
         "Data Structures",
         "C++ Programming",
         "Java Programming",
+        "Real Analysis",
+        "Complex Analysis",
+        "Abstract Algebra",
+        "Abstract Linear Algebra",
+        "Ordinary Differential Equations",
       ],
     },
-  ],
+  ],  
   skills: {
-    languages: ["Java", "C/C++", "Python", "TypeScript", "JavaScript", "MIPS Assembly"],
-    toolsAndDev: ["Git", "CI/CD", "Google Antigravity"],
-    dataAndArch: ["Relational Databases", "REST APIs"],
+    languages: ["C/C++", "Python", "MIPS Assembly", "Julia", "Latex"],
+    scientificcomputing: ["SciPy", "NumPy", "Interval Arithmetic", "Taylor Models", "Numerical ODE Integration"],
+    machinelearning: ["TensorFlow", "Scikit-learn", "LangGraph"],
   },
   experience: [
-    {
-      role: "Incoming Software Engineering Intern",
-      company: "Salesforce",
-      location: "San Francisco, California",
-      period: "Summer 2027",
-      bullets: [
-      ],
-    },
     {
       role: "Undergraduate Researcher",
       company: "Illinois Mathematics Lab",
       location: "Champaign, Illinois",
       period: "Aug 2026 - Present",
       bullets: [
-        "Studying the existence and asymptotics of symmetric higher-dimensional Ricci solitons by reducing the geometric flow equations to systems of non-linear ODEs.",
+        "Proving the existence, asymptotic stability, and geometric structure of non-compact Ricci solitons via interval arithmetic and dynamical systems",
+        "Developing computer-assisted proofs in Python and Julia to verify existence and trapping regions for Ricci solitons.",
+        "Building numerical simulations in Python and Julia to explore the existence and multiplicity of 4D expanding Ricci solitons",
       ],
     },
     {
       role: "Machine Learning Engineering Intern",
       company: "US Department of Energy",
       location: "Washington D.C (REMOTE)",
-      period: "Jul 2026 - Present",
+      period: "Jul - Oct 2026",
       bullets: [
-        "Building an automated data validation pipeline to process and analyze multi-scenario National Energy Modeling System (NEMS) outputs, replacing manual Excel comparisons for complex energy economic models.",
-        "Implementing statistical anomaly detection and ML models to identify model discrepancies, isolate potential software bugs, and validate research hypotheses across varying simulation parameters.",
-        "Integrating LLMs and agentic AI workflows to auto-generate diagnostic summaries and analytical reports, drastically reducing triage time for anomalous model outputs.",
+        "Built software to flag statistical anomalies from National Energy Modeling System runs to replace manual visual graph comparisons to identify model discrepancies and validate research hypotheses.",
+        "Implemented statistical metrics and unsupervised ML algorithms to identity anomalies along with agentic AI to generate reports for analysts",
       ],
     },
     {
@@ -89,9 +116,9 @@ export const resumeData: {
       location: "Champaign, Illinois",
       period: "Jan 2026 - Aug 2026",
       bullets: [
-        "Designed a multi-agent generation pipeline with LangGraph state machines to orchestrate complex agent workflows for automated math content creation.",
-        "Integrated SymPy to programmatically generate and verify mathematical expressions, ensuring exact symbolic computation and error-free problem generation.",
-        "Implementing a Retrieval-Augmented Generation architecture to dynamically pull curriculum standards and reference materials into the generation loop for grounded outputs.",
+        "Built an agentic system with Microsoft Autogen to autonomously generate, validate, and translate to Arabic over 15,000 practice problem questions",
+        " Built a state machine with LangGraph to organize agent orchestration and integrating Mistral OCR to manage complex data workflows and document ingestion, reducing error rate from 50% to >2%.",
+        "Designed a Retrieval-Augmented Generation system to process and integrate Egyptian educational material to increase domain relevance of the existing generation system and avoid one-shot prompting.",
       ],
     },
     {
@@ -100,30 +127,23 @@ export const resumeData: {
       location: "Elk Grove Village, Illinois",
       period: "Jun 2026 - Jul 2026",
       bullets: [
-        "Scaled, filleted, and displayed fish, received orders of fresh fish, and prepared sashimi",
+        "Scaled and filleted fish, received and stored orders of fresh fish, and prepared sashimi",
       ],
     },
   ],
   projects: [
     {
-      name: "Cookie Trading",
-      technologies: ["Python", "FastAPI", "Next.js", "React"],
+      name: "Parallel Lean 4 Proof-Search Daemon",
+      technologies: ["C++", "Python"],
       bullets: [
-        "A full-stack algorithmic trading platform and simulation engine featuring custom order book matching, real-time WebSockets, and automated bot trading.",
-      ],
-    },
-    {
-      name: "Geodesic",
-      technologies: ["Python", "HNSW", "Celery/Redis", "TypeScript"],
-      bullets: [
-        "A music discovery web application leveraging Topological Data Analysis (TDA), HNSW vector similarity search, and interactive 3D WebGL manifold visualization for high-dimensional audio embeddings.",
+        "Built a multi-process execution engine that runs parallel Lean 4 theorem-proving workers to speed up automated proof search, isolating memory-heavy tactics with Linux Cgroups and deduplicating equivalent proof states across branches.",
       ],
     },
     {
       name: "Computer Vision Waste Classifier",
-      technologies: ["Python", "TensorFlow", "FastAPI", "REST Web Services"],
+      technologies: ["Python", "TensorFlow", "FastAPI", "Scikit-learn"],
       bullets: [
-        "Developed a classification system, designing REST APIs for low-latency, asynchronous responses and robust backend performance."
+        "Developed a Computer Vision pipeline with the InceptionV3 architecture to perform image classification of ecyclable items.",
       ],
     },
   ],
